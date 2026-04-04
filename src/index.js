@@ -1,18 +1,23 @@
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
-import { typeDefs } from "../data/schema.js";
 import { resolvers } from "../data/resolver.js";
-import dotenv from "dotenv";
+import { connectToDB } from "../data/db.js";
+import "../config/env.js";
+import { readFileSync } from "fs";
+import { gql } from "graphql-tag";
 
-dotenv.config();
 const PORT = process.env.PORT || 8080;
 const BASE_URL = process.env.BASE_URL;
+
+const typeDefs = gql(readFileSync("./data/typeDefs.graphql", "utf-8"));
 
 // Initiating server instance
 const server = new ApolloServer({
   typeDefs,
   resolvers,
 });
+
+await connectToDB();
 
 // Fire up the server
 const { url } = await startStandaloneServer(server, {
