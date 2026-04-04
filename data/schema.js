@@ -27,7 +27,8 @@ export const typeDefs = `
     }
 
     type Query {
-        stories: [Story!]!
+        getStory(id: ID) : Story
+        getAllStories: [Story!]!
     }
 
     type Mutation {
